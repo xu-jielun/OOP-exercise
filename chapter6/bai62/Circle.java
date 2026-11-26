@@ -6,15 +6,17 @@ public class Circle implements GeometricObject {
     }
 
     @Override 
-    public String toString(){
-        return "Circle[radius=" + radius + "]";
-    }
-
     public double getArea(){
         return Math.PI * radius * radius;
     }
 
+    @Override 
     public double getPerimeter(){
         return 2 * Math.PI * radius;
+    }
+
+     @Override 
+    public String toString(){
+        return "Circle[radius=" + radius + "]";
     }
 }

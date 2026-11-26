@@ -7,14 +7,17 @@ public class Rectangle implements GeometricObject {
         this.length= length;
     }
 
+    @Override 
     public String toString(){
         return "Rectangle[width=" + width + ",length=" + length + "]";
     }
 
+    @Override 
     public double getArea(){
         return width*length;
     }
 
+    @Override 
     public double getPerimeter(){
         return (width+length)*2;
     }
