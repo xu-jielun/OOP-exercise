@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
 
-public abstract class Account{
+public abstract class Account implements IInterestBearing, IReportable{
     private static int nextAccountNumber = 100001;
     private double balance;
     private Customer owner;
@@ -87,5 +87,18 @@ public abstract class Account{
 
     public void transfer(Account to, double amount, String note){
         
+    }
+
+    public abstract double calculateMonthlyInterest();
+
+    public List<Transaction> getStatement(
+        LocalDate from,
+        LocalDate to
+    ) {
+        return new ArrayList<>();
+    }
+
+    protected void decreaseBalance(double amount){
+        balance -= amount;
     }
 }
