@@ -1,3 +1,5 @@
+package model;
+
 import java.time.LocalDate;
 import java.time.Period;
 
@@ -84,6 +86,7 @@ public abstract class Person {
             ).getYears();
     }
 
+    @Override 
     public String toString(){
         return "[ID = " + id +",Full Name = " +fullName
                 + ",Date Of Birth = " + dateOfBirth +

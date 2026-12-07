@@ -1,9 +1,13 @@
+package model;
+
+import java.time.LocalDate;
+
 public class Manager extends Employee {
     private int transactionCount;
     private double allowance;
     private double salesBonus;
 
-    public Manager(int transactionCount, double allowance, double salesBonus, int id, String fullName, int employeeId, double baseSalary, String hireDate){
+    public Manager(int transactionCount, double allowance, double salesBonus, int id, String fullName, int employeeId, double baseSalary, LocalDate hireDate){
         super(id, fullName, employeeId, baseSalary, hireDate);
         this.transactionCount= transactionCount;
         this.allowance = allowance;

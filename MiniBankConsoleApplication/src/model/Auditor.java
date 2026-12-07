@@ -1,6 +1,10 @@
+package model;
+
+import java.time.LocalDate;
+
 public class Auditor extends Employee {
-    public Auditor(int id, String fullName, int employeeId, double getBaseSalary, String hireDate){
-        super(id, fullName, employeeId, getBaseSalary, hireDate);
+    public Auditor(int id, String fullName, int employeeId, double baseSalary, LocalDate hireDate){
+        super(id, fullName, employeeId, baseSalary, hireDate);
     }
 
     @Override 

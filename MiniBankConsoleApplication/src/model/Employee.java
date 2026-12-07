@@ -1,9 +1,13 @@
+package model;
+
+import java.time.LocalDate;
+
 public abstract class Employee extends Person {
     private int employeeId;
     private double baseSalary;
-    private String hireDate;
+    private LocalDate hireDate;
 
-    public Employee(int id, String fullName,int employeeId, double baseSalary, String hireDate){
+    public Employee(int id, String fullName,int employeeId, double baseSalary, LocalDate hireDate){
         super(id, fullName);
 
         if(baseSalary < 0){
@@ -34,11 +38,11 @@ public abstract class Employee extends Person {
     this.baseSalary = baseSalary;
     }
 
-    public String getHireDate(){
+    public LocalDate getHireDate(){
         return hireDate;
     }
 
-    public void setHireDate(String hireDate){
+    public void setHireDate(LocalDate hireDate){
         this.hireDate = hireDate;
     }
 
