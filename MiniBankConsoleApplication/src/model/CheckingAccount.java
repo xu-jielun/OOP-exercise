@@ -1,12 +1,14 @@
 package model;
 
 import java.time.LocalDate;
+import exception.*;
 
 public class CheckingAccount extends Account {
     private double overdraftLimit;
 
-    public CheckingAccount(Customer owner, double balance, AccountStatus status, LocalDate openDate, double overdraftLimit){
+    public CheckingAccount(Customer owner, double balance, double overdraftLimit){
         super(owner, balance, AccountStatus.ACTIVE, LocalDate.now());
+        this.overdraftLimit = overdraftLimit;
     }
 
     public double getOverdraftLimit(){
@@ -18,20 +20,22 @@ public class CheckingAccount extends Account {
     }
 
     @Override 
-    public void withdraw(double amount){
+    public void withdraw(double amount) throws BankException {
         if(amount <= 0){
-            throw new IllegalArgumentException("So tien rut phai lon hon 0");
+            throw new InvalidAmountException("So tien rut phai lon hon 0");
         }
 
         if (getStatus() == AccountStatus.FROZEN || getStatus() == AccountStatus.CLOSED){
-            throw new IllegalArgumentException("Tai khoan khong duoc phep giao dich");
+            throw new AccountFrozenException("Tai khoan khong duoc phep giao dich");
         }
 
         if (amount>getBalance() + overdraftLimit){
-            throw new IllegalArgumentException("Vuot qua han muc thau chi");
+            throw new InsufficientFundsException("Vuot qua han muc thau chi");
         }
 
         decreaseBalance(amount);
+
+        recordTransaction(TransactionType.WITHDRAW, amount, String.valueOf(getAccountNumber()), null, "Rut tien");
     }
 
     @Override 

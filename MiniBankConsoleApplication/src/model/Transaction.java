@@ -64,5 +64,8 @@ public class Transaction implements Comparable<Transaction> {
     return this.timestamp.compareTo(other.timestamp);
  }
 
-
+ @Override
+ public String toString(){
+ return "Transaction[" + transactionID + "," + type + "," + amount + "," + timestamp + "," + status + "," + fromAccount + "," + toAccount + "," + note + "]";
+ }
 }

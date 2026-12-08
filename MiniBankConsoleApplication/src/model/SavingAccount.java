@@ -1,12 +1,14 @@
 package model;
 
 import java.time.LocalDate;
+import exception.*;
 
 public class SavingAccount extends Account {
 
     private double interestRate;
     private int termInMonths;
     private double minBalance;
+    private LocalDate maturityDate;
 
     public SavingAccount(
             Customer owner,
@@ -24,6 +26,7 @@ public class SavingAccount extends Account {
 
         this.interestRate = interestRate;
         this.termInMonths = termInMonths;
+        this.maturityDate = getOpenDate().plusMonths(termInMonths);
         this.minBalance = minBalance;
     }
 
@@ -40,20 +43,32 @@ public class SavingAccount extends Account {
     }
 
     @Override
-    public void withdraw(double amount) {
+    public void withdraw(double amount) throws BankException {
         if (amount <= 0) {
-            throw new IllegalArgumentException(
+            throw new InvalidAmountException(
                     "So tien rut phai lon hon 0"
             );
         }
 
-        if (amount > getBalance() - minBalance) {
-            throw new IllegalArgumentException(
+        if(getStatus() == AccountStatus.FROZEN || getStatus()== AccountStatus.CLOSED){
+            throw new AccountFrozenException("Tai khoan khong duoc phep giao dich");
+        }
+
+        boolean early = LocalDate.now().isBefore(maturityDate);
+        double penalty = early ? amount * 0.01 : 0;
+
+        if (amount + penalty > getBalance() - minBalance) {
+            throw new InsufficientFundsException(
                     "Khong the rut qua so du toi thieu"
             );
         }
 
-        decreaseBalance(amount);
+        decreaseBalance(amount + penalty);
+        recordTransaction(TransactionType.WITHDRAW , amount, String.valueOf(getAccountNumber()), null, "Rut tien");
+
+        if(penalty > 0){
+            recordTransaction(TransactionType.FEE, penalty, String.valueOf(getAccountNumber()), null, "Phat rut truoc han");
+        }
     }
 
     @Override

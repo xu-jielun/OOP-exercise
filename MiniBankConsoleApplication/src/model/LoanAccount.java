@@ -7,7 +7,7 @@ public class LoanAccount extends Account {
     private double annualRate;
     private int termInMonths;
 
-    public LoanAccount(Customer owner, double balance, AccountStatus status, LocalDate openDate, double principal, double annualRate, int termInMonths){
+    public LoanAccount(Customer owner, double balance, double principal, double annualRate, int termInMonths){
         super(owner, balance, AccountStatus.ACTIVE, LocalDate.now());
         this.principal = principal;
         this.annualRate = annualRate;

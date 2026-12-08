@@ -3,6 +3,8 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
+import exception.*;
+import java.time.LocalDateTime;
 
 public abstract class Account implements IInterestBearing, IReportable{
     private static int nextAccountNumber = 100001;
@@ -12,11 +14,11 @@ public abstract class Account implements IInterestBearing, IReportable{
     private final int accountNumber;
     private LocalDate openDate;
     private List<Transaction> transactions = new ArrayList<>();
+    private static int nextTransactionNumber = 1;
 
-    public Account(){
-        status = AccountStatus.ACTIVE;
-        openDate = LocalDate.now();
-        accountNumber = nextAccountNumber++;
+    protected void recordTransaction(TransactionType type, double amount, String from, String to, String note){
+        Transaction t = new Transaction("TX" + nextTransactionNumber++, type, amount, LocalDateTime.now(), TransactionStatus.SUCCESS, from, to, note);
+        transactions.add(t);
     }
 
     public Account(Customer owner, double balance, AccountStatus status, LocalDate openDate){
@@ -65,23 +67,24 @@ public abstract class Account implements IInterestBearing, IReportable{
         return accountNumber;
     }
 
-    public final void deposit(double amount){
+    public final void deposit(double amount) throws BankException{
         if(amount <= 0){
-            throw new IllegalArgumentException(
+            throw new InvalidAmountException(
                 "So tien nap phai lon hon 0"
             );
         }
         if(status == AccountStatus.FROZEN || status==AccountStatus.CLOSED){
-            throw new IllegalStateException(
+            throw new AccountFrozenException(
                 "Tai khoan khong duoc phep giao dich"
             );
         }
 
         balance += amount;
 
+        recordTransaction(TransactionType.DEPOSIT, amount, null, String.valueOf(accountNumber), "Nap tien");
     }
 
-    public abstract void withdraw(double amount);
+    public abstract void withdraw(double amount) throws BankException;
 
     public void transfer(Account to, double amount){
         transfer(to, amount, "");
@@ -97,10 +100,22 @@ public abstract class Account implements IInterestBearing, IReportable{
         LocalDate from,
         LocalDate to
     ) {
-        return new ArrayList<>();
+        List<Transaction> result = new ArrayList<>();
+        for(Transaction t : transactions){
+            LocalDate date = t.getTimestamp().toLocalDate();
+            if(!date.isBefore(from) && !date.isAfter(to)){
+                result.add(t);
+            }
+        }
+        return result;
     }
 
     protected void decreaseBalance(double amount){
         balance -= amount;
+    }
+
+    @Override
+    public String generateReport(){
+        return "Account[" + accountNumber + "," + owner.getFullName() + ","  + balance + "," + status + "]";
     }
 }
