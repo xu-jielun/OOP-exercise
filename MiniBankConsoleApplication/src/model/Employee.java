@@ -11,7 +11,7 @@ public abstract class Employee extends Person {
         super(id, fullName);
 
         if(baseSalary < 0){
-            throw new IllegalArgumentException("Salary couldn't be minus");
+            throw new IllegalArgumentException("Tien luong khong the am.");
         }
         
         this.employeeId = employeeId;
@@ -33,7 +33,7 @@ public abstract class Employee extends Person {
 
     public void setBaseSalary(double baseSalary) {
     if (baseSalary < 0) {
-        throw new IllegalArgumentException("Salary cannot be negative");
+        throw new IllegalArgumentException("Tien luong khong the am.");
     }
     this.baseSalary = baseSalary;
     }
