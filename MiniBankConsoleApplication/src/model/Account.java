@@ -68,6 +68,10 @@ public abstract class Account implements IInterestBearing, IReportable{
     }
 
     public final void deposit(double amount) throws BankException{
+        deposit(amount, TransactionType.DEPOSIT, "Nap tien");
+    }
+
+    public final void deposit(double amount, TransactionType type, String note) throws BankException{
         if(amount <= 0){
             throw new InvalidAmountException(
                 "So tien nap phai lon hon 0"
@@ -81,17 +85,35 @@ public abstract class Account implements IInterestBearing, IReportable{
 
         balance += amount;
 
-        recordTransaction(TransactionType.DEPOSIT, amount, null, String.valueOf(accountNumber), "Nap tien");
+        recordTransaction(type, amount, null, String.valueOf(accountNumber), note);
     }
 
-    public abstract void withdraw(double amount) throws BankException;
+    public void withdraw(double amount)throws BankException{
+        withdraw(amount, TransactionType.WITHDRAW, "Rut tien");
+    }
 
-    public void transfer(Account to, double amount){
+    public abstract void withdraw(double amount, TransactionType type, String note) throws BankException;
+
+    public void transfer(Account to, double amount) throws BankException{
         transfer(to, amount, "");
     }
 
-    public void transfer(Account to, double amount, String note){
-        
+    public void transfer(Account to, double amount, String note) throws BankException{
+        if (to == null) {
+        throw new AccountNotFoundException("Khong tim thay tai khoan nhan");
+    }
+    if (to == this) {
+        throw new BankException("Khong the chuyen cho chinh minh");
+    }
+    if (amount <= 0) {
+        throw new InvalidAmountException("So tien chuyen phai lon hon 0");
+    }
+    if (to.getStatus() == AccountStatus.FROZEN || to.getStatus() == AccountStatus.CLOSED) {
+        throw new AccountFrozenException("Tai khoan nhan khong duoc phep giao dich");
+    }
+
+    withdraw(amount, TransactionType.TRANSFER_OUT, note);
+    to.deposit(amount, TransactionType.TRANSFER_IN, note);
     }
 
     public abstract double calculateMonthlyInterest();

@@ -39,7 +39,7 @@ public class LoanAccount extends Account {
     }
 
     @Override 
-    public void withdraw(double amount){
+    public void withdraw(double amount, TransactionType type, String note){
         throw new UnsupportedOperationException("LoanAccount khong ho tro rut tien");
     }
 

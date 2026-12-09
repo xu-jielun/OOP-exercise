@@ -20,7 +20,7 @@ public class CheckingAccount extends Account {
     }
 
     @Override 
-    public void withdraw(double amount) throws BankException {
+    public void withdraw(double amount, TransactionType type, String note) throws BankException {
         if(amount <= 0){
             throw new InvalidAmountException("So tien rut phai lon hon 0");
         }
@@ -35,7 +35,7 @@ public class CheckingAccount extends Account {
 
         decreaseBalance(amount);
 
-        recordTransaction(TransactionType.WITHDRAW, amount, String.valueOf(getAccountNumber()), null, "Rut tien");
+        recordTransaction(type, amount, String.valueOf(getAccountNumber()), null, note);
     }
 
     @Override 
