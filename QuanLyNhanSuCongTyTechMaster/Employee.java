@@ -10,7 +10,7 @@ public abstract class Employee {
     public Employee(String employeeID, String fullName, double basicSalary){
         this.employeeID = employeeID;
         this.fullName = fullName;
-        this.basicSalary = basicSalary;
+        setBasicSalary(basicSalary);
     }
 
     public String employeeID(){
@@ -34,6 +34,9 @@ public abstract class Employee {
     }
 
     public void setBasicSalary(double basicSalary){
+        if(basicSalary < 0){
+            throw new IllegalArgumentException("Luong co ban khong duoc am");
+        }
         this.basicSalary = basicSalary;
     }
 
