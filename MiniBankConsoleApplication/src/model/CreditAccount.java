@@ -52,4 +52,16 @@ public class CreditAccount extends Account {
     public double calculateMonthlyInterest(){
         return currentDebt * 0.18 / 12;
     }
+
+    @Override
+    protected boolean postInterest(double interest){
+        currentDebt += interest;
+        recordTransaction(TransactionType.INTEREST, interest, String.valueOf(getAccountNumber()), null, "Lai tin dung");
+        return true;
+    }
+
+    @Override
+    public boolean canClose(){
+        return super.canClose() && currentDebt == 0;
+    }
 }

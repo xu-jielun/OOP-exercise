@@ -48,6 +48,11 @@ public class LoanAccount extends Account {
         return principal * annualRate/12;
     }
 
+    @Override
+    protected boolean postInterest(double interest){
+        return false;
+    }
+
     public double calculateMonthlyPayment(){
         double monthlyInterest = principal *annualRate/12;
         return (principal + monthlyInterest * termInMonths) / termInMonths;

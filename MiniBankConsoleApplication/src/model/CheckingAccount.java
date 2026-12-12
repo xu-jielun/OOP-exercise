@@ -2,8 +2,12 @@ package model;
 
 import java.time.LocalDate;
 import exception.*;
+import service.FlatFeePolicy;
+import service.IFeePolicy;
+import service.VipFreeFeePolicy;
 
 public class CheckingAccount extends Account {
+    private static final double TRANSACTION_FEE = 1100;
     private double overdraftLimit;
 
     public CheckingAccount(Customer owner, double balance, double overdraftLimit){
@@ -41,5 +45,13 @@ public class CheckingAccount extends Account {
     @Override 
     public double calculateMonthlyInterest(){
         return 0;
+    }
+
+    @Override
+    public IFeePolicy getFeePolicy(){
+        if (getOwner() != null && getOwner().getCustomerType() == CustomerType.VIP) {
+            return new VipFreeFeePolicy();
+        }
+        return new FlatFeePolicy(TRANSACTION_FEE);
     }
 }
